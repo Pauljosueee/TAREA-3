@@ -1,109 +1,109 @@
-# Práctica: Servidor de Base de Datos PostgreSQL con Docker
+# Práctica: Despliegue de una aplicación de inventario utilizando Docker Compose
 
 ## 1. Título
-Implementación de contenedores PostgreSQL en Docker y análisis de persistencia de datos con y sin volúmenes.
+Despliegue de una aplicación de inventario utilizando Docker Compose
 
 ## 2. Tiempo de duración
-120 minutos
+45 minutos
 
 ## 3. Fundamentos
 
-En esta práctica se exploran los conceptos de virtualización ligera mediante contenedores y la gestión de bases de datos PostgreSQL dentro de ellos. Docker permite crear entornos aislados y reproducibles llamados contenedores, los cuales contienen todos los servicios y dependencias necesarias para ejecutar aplicaciones sin interferir con el sistema operativo del host.
-
-PostgreSQL es un sistema de gestión de bases de datos relacional (RDBMS) robusto y ampliamente usado, que soporta transacciones ACID y SQL estándar. En esta práctica se demuestra cómo los datos se comportan dependiendo de si se utiliza un volumen persistente o no.
-
-Un volumen en Docker es un espacio de almacenamiento independiente del ciclo de vida del contenedor. Si un contenedor se elimina, los datos almacenados en el volumen permanecen, permitiendo la persistencia de información crítica como bases de datos. Por el contrario, los datos almacenados directamente dentro del contenedor se eliminan al destruirlo.
-
-La práctica abarca la creación de usuarios, bases de datos y tablas desde el CLI de PostgreSQL, la conexión mediante psql, y la comprobación de la persistencia de datos.
+Docker es una plataforma que permite crear, desplegar y ejecutar aplicaciones dentro de contenedores, proporcionando un entorno aislado para cada aplicación. En esta práctica, se utilizó Docker para contenerizar tres componentes de un sistema de inventario: el frontend (Angular/Ionic), el backend (Node.js) y la base de datos (MariaDB). La comunicación entre estos contenedores se orquestó mediante Docker Compose, lo que facilita la gestión y despliegue conjunto de los servicios.
 
 ## 4. Conocimientos previos
 
-Para realizar esta práctica, el estudiante debe tener claros los siguientes conceptos:  
+Conocimiento básico de Docker y su uso para contenerizar aplicaciones.
 
-- Comandos básicos de Docker (`run`, `exec`, `stop`, `rm`, `volume`).  
-- Manejo de la terminal o CMD en Windows/Linux.  
-- Conexión y manipulación de bases de datos PostgreSQL mediante `psql`.  
-- Conceptos de volúmenes y persistencia de datos en Docker.  
-- Conceptos básicos de SQL: creación de tablas, inserción y consulta de datos.
+Familiaridad con la creación de aplicaciones con Angular/Ionic y Node.js.
 
+Manejo de bases de datos MariaDB y su configuración en contenedores Docker.
 
 ## 5. Objetivos a alcanzar
 
-- Implementar contenedores con PostgreSQL en Docker.  
-- Comprender la diferencia entre almacenar datos dentro de un contenedor vs en un volumen.  
-- Manipular bases de datos y tablas mediante comandos SQL.  
-- Verificar la persistencia de datos usando volúmenes de Docker.
+Objetivo general
+
+Contenerizar una aplicación de inventario y desplegarla en un entorno Docker utilizando Docker Compose para orquestar los contenedores del frontend, backend y base de datos.
+
+Objetivos específicos
+
+Crear y contenerizar el backend utilizando Node.js.
+
+Construir y contenerizar el frontend utilizando Angular/Ionic y servirlo con Nginx.
+
+Configurar una base de datos MariaDB persistente mediante Docker.
+
+Utilizar Docker Compose para gestionar y orquestar todos los contenedores de manera eficiente.
 
 ## 6. Equipo necesario
 
-- Computador con sistema operativo **Windows/Linux/MacOS**.  
-- Docker Desktop o Docker Engine instalado (versión 20.10 o superior).  
-- Conexión a internet para descargar imágenes Docker.  
-- Acceso a terminal o CMD para ejecutar comandos Docker y PostgreSQL.
+Computadora o laptop con sistema operativo compatible (Windows, macOS o Linux).
+
+Docker Desktop instalado y funcionando correctamente.
+
+Navegador web moderno (Chrome, Firefox, Edge, etc.) para acceder a la aplicación.
+
+Conexión a Internet estable para descargar imágenes de Docker.
 
 ## 7. Material de apoyo
 
-- Documentación oficial de Docker: [https://docs.docker.com/](https://docs.docker.com/)  
-- Documentación oficial de PostgreSQL: [https://www.postgresql.org/docs/](https://www.postgresql.org/docs/)  
-- Guías de la asignatura sobre contenedores y bases de datos.  
-- Cheatsheet Linux para manejo de la terminal.
+Documentación oficial de Docker: https://docs.docker.com
+
+Documentación oficial de Angular/Ionic: https://angular.io/docs
+, https://ionicframework.com/docs
+
+Tutoriales y guías de instalación de Docker con Nginx y bases de datos MariaDB.
 
 ## 8. Procedimiento
 
-**Paso 1:** 
-- Crear un contenedor PostgreSQL con el nombre server_db1.
-- Conectar un administrador de base de datos (como DataGrip, TablePlus o cualquier otro) al contenedor server_db1.
-- Crear una base de datos llamada test.
-- En la base de datos test, crear una tabla llamada customer con los campos: id, fullname y status.
+**Paso 1:** Preparación de los Dockerfiles
 
-**Figura 1-1.** Pasos 1-4
-![Pasos 1-4](evidencias/parte1-1.png)
+Para contenerizar la aplicación, se crearon dos Dockerfiles para el frontend:
+
+Dockerfile para el proceso de build del frontend: Este Dockerfile utiliza una imagen de Node.js para instalar las dependencias y ejecutar el build en modo producción.
+
+**Figura 1-1.** 
+![Paso 1](evidencias/paso1-1.png)
+
+Dockerfile para servir los archivos estáticos con Nginx: Después del build, se utiliza Nginx para servir los archivos estáticos generados.
+
+**Figura 1-2.** 
+![Paso 1](evidencias/paso1-2.png)
+
 
 **Paso 2:** 
-- Insertar al menos un registro en la tabla customer.
-- Detener y eliminar el contenedor server_db1.
-- Volver a crear el contenedor PostgreSQL con el mismo nombre server_db1.
-- Conectarse nuevamente desde el administrador de base de datos.
-- Verificar que la base de datos test ya no existe, demostrando que los datos no se han conservado
+Se creó un archivo docker-compose.yml para gestionar los contenedores del frontend, backend y la base de datos MariaDB.
 
-**Figura 1-2.** Pasos 5- 9
-![Pasos 5-9](evidencias/parte1-2.png)
+**Figura 1-3.** 
+![Paso 2](evidencias/paso2.png)
 
 **Paso 3:** 
-- Crear un volumen en Docker con el comando:
-- Crear un contenedor PostgreSQL con el nombre server_db2, asociando el volumen creado:
-- Conectarse al contenedor con DataGrip, TablePlus o cualquier otro
-- Crear la base de datos test.
-- Crear la tabla customer con los campos: id, fullname, status.
+Para iniciar el sistema y construir las imágenes, se ejecutó el siguiente comando desde la raíz del proyecto:
 
-**Figura 1-3.** Parte 2/1
-![Parte 2/1](evidencias/pasos2-1.png)
+**Figura 1-4.** 
+![Paso 3](evidencias/paso3.png)
+
+Este comando descarga las imágenes necesarias, construye las imágenes de los servicios definidos (frontend, backend, y mariadb), y las inicia.
 
 **Paso 4:** 
 
-- Insertar al menos un registro en la tabla.
-- Detener y eliminar el contenedor server_db2.
-- Volver a crear el contenedor server_db2 usando el volumen pgdata nuevamente.
-- Conectarse desde el administrador de base de datos y verificar que la base de datos test y los registros han persistido.
-
-**Figura 1-4.** Parte 2/2
-![Parte 2/2](evidencias/pasos2-2.png)
+Al finalizar la ejecución, se pudo acceder al frontend a través de http://localhost:80 y verificar que la aplicación de inventario se desplegó correctamente.
 
 ## 9. Resultados esperados
 
-- **Parte 1: Base de datos sin volumen**
-  - Al eliminar el contenedor `server_db1`, todos los datos se pierden.  
-  - La base de datos `test` y la tabla `customer` ya no existen.  
-  - Cualquier consulta hacia `test` mostrará error o que la base de datos no existe.
+El frontend debe estar accesible en el puerto 80 de la máquina local.
 
-- **Parte 2: Base de datos con volumen**
-  - Al usar el volumen `pgdata`, los datos persisten incluso después de eliminar el contenedor `server_db2`.  
-  - La base de datos `test` y la tabla `customer` permanecen intactas.  
-  - Las consultas `SELECT * FROM customer;` muestran los registros insertados previamente.
+El backend debe estar ejecutándose en el puerto 3000.
+
+La base de datos debe estar configurada y accesible a través del puerto 3306.
+
+La comunicación entre los contenedores de frontend, backend y base de datos debe ser correcta y sin errores.
 
 ## 10. Bibliografia
 
-- Docker, Inc. (2025). *Docker Documentation*. Recuperado de [https://docs.docker.com/](https://docs.docker.com/)  
-- PostgreSQL Global Development Group. (2025). *PostgreSQL Documentation*. Recuperado de [https://www.postgresql.org/docs/](https://www.postgresql.org/docs/)  
-- Negus, C. (2021). *Linux Bible* (10th ed.). Wiley.  
-- Wolff, J. (2020). *Docker Deep Dive*. Independently published.
+Docker Inc. (2025). Docker Documentation. Recuperado de https://docs.docker.com
+
+Angular CLI (2025). Angular Documentation. Recuperado de https://angular.io/docs
+
+Nginx Documentation. Recuperado de https://nginx.org/en/docs/
+
+MariaDB Documentation. Recuperado de https://mariadb.org/documentation/
